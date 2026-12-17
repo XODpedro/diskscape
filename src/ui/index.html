@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiskScape</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></svg>DiskScape</div>
+  <nav class="crumbs" id="crumbs"></nav>
+  <button class="btn ghost" id="newScan" hidden>New scan</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view home on" id="home">
+    <h1>Where did my space go?</h1>
+    <p class="muted">Pick a disk or a folder. DiskScape reads it, then shows every folder as a block you can open.</p>
+    <div class="drives" id="drives"></div>
+    <p class="muted small">Nothing leaves your computer. DiskScape only reads file sizes.</p>
+  </section>
+
+  <!-- SCANNING -->
+  <section class="view scanning" id="scanning">
+    <div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="big" id="scBytes">0 B</div>
+    <div class="muted" id="scCount">Starting…</div>
+    <div class="path" id="scPath"></div>
+    <button class="btn" id="cancel">Stop and show what's read</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view result" id="result">
+    <div class="stage" id="stage">
+      <div class="labels" id="labels"></div>
+      <div class="tip" id="tip"></div>
+      <div class="legend">
+        <span><i style="background:var(--c-huge)"></i>Huge</span><span><i style="background:var(--c-big)"></i>Big</span><span><i style="background:var(--c-mid)"></i>Medium</span><span><i style="background:var(--c-small)"></i>Small</span><span><i style="background:var(--c-tiny)"></i>Tiny</span><span id="lgFree"><i style="background:var(--c-free)"></i>Free space</span>
+        <span class="hint">Drag to rotate · scroll to zoom · click a block to open it · Backspace to go up</span>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="head">
+        <div class="muted small" id="sdKind">Folder</div>
+        <div class="title" id="sdName"></div>
+        <div class="size" id="sdSize"></div>
+        <div class="muted small" id="sdMeta"></div>
+        <div class="acts"><button class="btn" id="sdShow">Show in folder</button><button class="btn ghost" id="sdUp">Up one level</button></div>
+      </div>
+      <h3>Inside</h3>
+      <ul class="list" id="list"></ul>
+      <h3 id="clTitle">Safe to clean</h3>
+      <ul class="list clean" id="clean"></ul>
+    </aside>
+  </section>
+</main>
+
+<footer class="foot"><span>Made by XODpedro</span><span id="status"></span><span id="ver"></span></footer>
+<div class="toast" id="toast"></div>
+<script src="vendor/three.min.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
