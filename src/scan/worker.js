@@ -67,13 +67,13 @@ async function scanDir(dir, name) {
     return scanDir(p, n);
   }));
   for (const k of kids) if (k) { node.c.push(k); node.d += 1 + k.d; node.f += k.f; }
-  if (small > 0) node.c.push({ n: `${smallCount} small files`, s: small, k: 'files', count: smallCount });
+  if (small > 0) node.c.push({ n: `${smallCount} small file${smallCount === 1 ? '' : 's'}`, s: small, k: 'files', count: smallCount });
 
   node.c = node.c.filter((c) => c.s > 0);
   node.c.sort((a, b) => b.s - a.s);
   if (node.c.length > KEEP) {
     const rest = node.c.splice(KEEP - 1);
-    node.c.push({ n: `${rest.length} more items`, s: rest.reduce((a, b) => a + b.s, 0), k: 'other', count: rest.length });
+    node.c.push({ n: `${rest.length} more item${rest.length === 1 ? '' : 's'}`, s: rest.reduce((a, b) => a + b.s, 0), k: 'other', count: rest.length });
   }
   node.s = node.c.reduce((a, b) => a + b.s, 0);
   if (!node.c.length) delete node.c;

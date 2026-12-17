@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const $ = (s) => document.querySelector(s);
+  const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
   const api = window.ds;
   let platform = 'win32', drive = null, root = null, tree = null, stack = [], view = [], cleanup = null;
 
@@ -104,7 +105,7 @@
     $('#sdName').textContent = stack.length === 1 && drive ? `${drive.name} ${drive.label}` : node.n;
     $('#sdSize').textContent = fmt(node.s);
     const parts = [];
-    if (node.f != null) parts.push(`${num(node.f)} files`);
+    if (node.f != null) parts.push(plural(node.f, 'file'));
     if (node.d) parts.push(`${num(node.d)} folders`);
     if (parent) parts.push(`${Math.round((node.s / parent.s) * 100)}% of ${parent === tree ? (drive ? drive.name : 'scan') : parent.n}`);
     else if (drive) parts.push(`${fmt(drive.total - drive.free)} used of ${fmt(drive.total)}`);
@@ -120,7 +121,7 @@
       li.dataset.id = it.id;
       li.innerHTML = `<span class="sw" style="background:${it.color}"></span><span class="nm"></span><span class="sz">${fmt(it.size)}</span><span class="tr"><i style="width:${Math.min(100, (it.size / (view[0]?.size || 1)) * 100)}%;background:${it.color}"></i></span>`;
       li.querySelector('.nm').textContent = it.name;
-      if (it.node && it.node.k === 'dir') li.querySelector('.nm').insertAdjacentHTML('beforeend', `<small>${num(it.node.f || 0)} files</small>`);
+      if (it.node && it.node.k === 'dir') li.querySelector('.nm').insertAdjacentHTML('beforeend', `<small>${plural(it.node.f || 0, 'file')}</small>`);
       if (it.node && (it.node.k === 'dir' || it.node.k === 'file')) {
         const acts = document.createElement('div'); acts.className = 'row-acts';
         const s = document.createElement('button'); s.className = 'btn'; s.textContent = 'Show';

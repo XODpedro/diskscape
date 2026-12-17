@@ -63,7 +63,7 @@ window.Scene = (() => {
     });
     el.addEventListener('pointerup', (e) => { if (drag && !drag.moved) pick(e, true); drag = null; });
     el.addEventListener('pointerleave', () => { setHover(null); });
-    el.addEventListener('wheel', (e) => { e.preventDefault(); tRadius = Math.max(14, Math.min(70, tRadius * (e.deltaY > 0 ? 1.08 : 0.92))); }, { passive: false });
+    el.addEventListener('wheel', (e) => { e.preventDefault(); tRadius = Math.max(14, Math.min(90, tRadius * (e.deltaY > 0 ? 1.08 : 0.92))); }, { passive: false });
     new ResizeObserver(resize).observe(el);
     resize();
     requestAnimationFrame(loop);
@@ -73,6 +73,21 @@ window.Scene = (() => {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    if (meshes.length) fit();
+  }
+
+  // Pick a camera distance where the whole layout (and the tallest block) stays on screen.
+  let topH = 1;
+  function fit() {
+    const probe = cam.clone(), pts = [];
+    for (const x of [-SIZE / 2, SIZE / 2]) for (const z of [-SIZE / 2, SIZE / 2]) for (const y of [0, topH]) pts.push(new T.Vector3(x, y, z));
+    const ok = (r) => {
+      probe.position.set(Math.sin(tTheta) * Math.sin(tPhi) * r, Math.cos(tPhi) * r, Math.cos(tTheta) * Math.sin(tPhi) * r);
+      probe.lookAt(0, tLook, 0); probe.updateMatrixWorld(); probe.updateProjectionMatrix();
+      return pts.every((p) => { const q = p.clone().project(probe); return Math.abs(q.x) < 0.9 && Math.abs(q.y) < 0.86; });
+    };
+    let r = 26; while (r < 90 && !ok(r)) r += 1;
+    tRadius = r;
   }
 
   function pick(e, click) {
@@ -118,8 +133,9 @@ window.Scene = (() => {
     });
     growT = 0;
     const biggest = Math.max(...meshes.map((m) => m.userData.h), 1);
-    tRadius = Math.max(34, Math.min(52, 32 + biggest * 1.6));
     tLook = Math.min(3, biggest / 3);
+    topH = biggest;
+    fit();
   }
 
   function highlight(id) { extHover = id; }
