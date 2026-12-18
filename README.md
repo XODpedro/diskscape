@@ -4,6 +4,10 @@
 
 <p align="center">See where your disk space went, in 3D.<br>Every folder is a block. Click a block to open it.</p>
 
+<p align="center"><a href="https://github.com/XODpedro/diskscape/releases/latest">Download</a></p>
+
+<p align="center"><img src="docs/windows-3d.png" width="860" alt="DiskScape showing a 476 GB Windows drive as 3D blocks"></p>
+
 ---
 
 DiskScape reads a disk or a folder and draws it as a city of blocks. The bigger a folder, the bigger and taller its block, and the colour tells you at a glance what is eating your space:
@@ -22,6 +26,21 @@ On the start screen each disk gets the same colours for how full it is.
 Click a block to step inside that folder, and keep going until you find the files that matter. A side panel lists everything in the current folder and points out space that is usually **safe to clean**: `node_modules`, app caches, temp folders, the recycle bin and old installers in Downloads. You can show any of them in Explorer/Finder or move them to the trash. DiskScape always asks first and never deletes anything permanently.
 
 Windows · macOS · Linux.
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/windows-home.png" alt="Start screen with the disks"></td>
+<td width="50%"><img src="docs/windows-scanning.png" alt="Reading a disk"></td>
+</tr>
+<tr>
+<td align="center"><sub>Pick a disk or a folder</sub></td>
+<td align="center"><sub>Reading 412,000 files took 41 seconds</sub></td>
+</tr>
+</table>
+
+<sub>Real screenshots on Windows 11, reading a 476 GB drive.</sub>
 
 ## Features
 
