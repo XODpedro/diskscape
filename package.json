@@ -1,7 +1,7 @@
 {
   "name": "diskscape",
   "productName": "DiskScape",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See where your disk space went, in 3D. Every folder is a block you can open.",
   "main": "src/main.js",
   "author": "XODpedro",
