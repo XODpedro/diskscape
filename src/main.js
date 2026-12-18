@@ -12,6 +12,15 @@ let win = null;
 let job = null;          // running scan
 let lastRoot = null;     // root of the last finished scan (actions are only allowed inside it)
 
+// One copy at a time: opening DiskScape again brings the open window back.
+const firstCopy = app.requestSingleInstanceLock();
+if (!firstCopy) app.quit();
+app.on('second-instance', () => {
+  if (!win || win.isDestroyed()) { createWindow(); return; }
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus();
+});
+
 function createWindow() {
   const mac = process.platform === 'darwin';
   win = new BrowserWindow({
@@ -25,6 +34,9 @@ function createWindow() {
   win.setMenuBarVisibility(false);
   win.loadFile(path.join(__dirname, 'ui', 'index.html'));
   win.once('ready-to-show', () => win.show());
+  // On some Windows setups ready-to-show never fires; never leave an invisible window running.
+  setTimeout(() => { if (win && !win.isDestroyed() && !win.isVisible()) win.show(); }, 3000);
+  win.on('closed', () => { win = null; });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e) => e.preventDefault());
 }
@@ -75,9 +87,15 @@ app.commandLine.appendSwitch('disable-component-update');
 app.commandLine.appendSwitch('disable-background-networking');
 
 app.whenReady().then(() => {
+  if (!firstCopy) return;
   session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ws://*/*', 'wss://*/*'] }, (_d, cb) => cb({ cancel: true }));
   createWindow();
 });
-app.on('window-all-closed', () => app.quit());
+// Closing the window ends DiskScape completely: stop any scan and exit.
+app.on('window-all-closed', () => {
+  if (job) { try { job.terminate(); } catch {} job = null; }
+  app.quit();
+  setTimeout(() => app.exit(0), 1500).unref();
+});
 app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
